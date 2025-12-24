@@ -1,0 +1,245 @@
+<Window x:Class="RobloxResourceMacro.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Roblox Resource Macro" 
+        Height="750" 
+        Width="700"
+        MinHeight="650"
+        MinWidth="600"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF2D2D30"
+        SizeChanged="Window_SizeChanged">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок и статус -->
+        <StackPanel Grid.Row="0" Margin="5">
+            <TextBlock Text="Roblox Resource Macro" 
+                       FontSize="20" 
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,10"/>
+            
+            <Border Background="#FF3F3F46" 
+                    CornerRadius="5" 
+                    Padding="10">
+                <StackPanel>
+                    <TextBlock x:Name="StatusText" 
+                               Text="Статус: Остановлен" 
+                               FontSize="14"
+                               Foreground="White"
+                               FontWeight="SemiBold"/>
+                    <TextBlock x:Name="ResourceCountText" 
+                               Text="Обнаружено ресурсов: 0" 
+                               FontSize="12"
+                               Foreground="White"
+                               Margin="0,5,0,0"/>
+                    <TextBlock x:Name="TemplateCountText" 
+                               Text="Загружено шаблонов: 0" 
+                               FontSize="12"
+                               Foreground="White"/>
+                    <TextBlock x:Name="ConfidenceText" 
+                               Text="Текущая уверенность: —" 
+                               FontSize="12"
+                               Foreground="#FFAAAAAA"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Настройки детекции -->
+        <GroupBox Header="Настройки детекции" 
+                  Grid.Row="1"
+                  Foreground="White"
+                  BorderBrush="#FF3F3F46"
+                  Margin="5"
+                  Padding="5">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <TextBlock Text="Порог совпадения:" 
+                               Width="150"
+                               Foreground="White"
+                               VerticalAlignment="Center"/>
+                    <Slider x:Name="ThresholdSlider" 
+                            Width="200"
+                            Minimum="0.5" 
+                            Maximum="0.95" 
+                            Value="0.60" 
+                            TickFrequency="0.05"
+                            IsSnapToTickEnabled="True"
+                            VerticalAlignment="Center"
+                            ValueChanged="ThresholdSlider_ValueChanged"/>
+                    <TextBlock x:Name="ThresholdValueText" 
+                               Text="0.60" 
+                               Width="40"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="10,0,0,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <TextBlock Text="Порог достижения (px):" 
+                               Width="150"
+                               Foreground="White"
+                               VerticalAlignment="Center"/>
+                    <Slider x:Name="ReachedThresholdSlider" 
+                            Width="200"
+                            Minimum="20" 
+                            Maximum="150" 
+                            Value="50"
+                            TickFrequency="10"
+                            IsSnapToTickEnabled="True"
+                            VerticalAlignment="Center"
+                            ValueChanged="ReachedThresholdSlider_ValueChanged"/>
+                    <TextBlock x:Name="ReachedThresholdValueText" 
+                               Text="50" 
+                               Width="40"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="10,0,0,0"/>
+                </StackPanel>
+
+                <CheckBox x:Name="ShowDebugCheckBox" 
+                          Content="Показывать отладочную информацию"
+                          Foreground="White"
+                          IsChecked="False"
+                          Margin="5"/>
+                
+                <CheckBox x:Name="UseMultiScaleCheckBox" 
+                          Content="Multi-Scale поиск (находит на разных расстояниях)"
+                          Foreground="White"
+                          IsChecked="True"
+                          Margin="5"
+                          Checked="UseMultiScaleCheckBox_Checked"
+                          Unchecked="UseMultiScaleCheckBox_Unchecked"/>
+                
+                <CheckBox x:Name="UseOCRCheckBox" 
+                          Content="OCR проверка (отличать камни от врагов)"
+                          Foreground="White"
+                          IsChecked="False"
+                          Margin="5"
+                          Checked="UseOCRCheckBox_Checked"
+                          Unchecked="UseOCRCheckBox_Unchecked"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Управление шаблонами -->
+        <GroupBox Header="Шаблоны ресурсов" 
+                  Grid.Row="2"
+                  Foreground="White"
+                  BorderBrush="#FF3F3F46"
+                  Margin="5"
+                  Padding="5">
+            <StackPanel>
+                <Button x:Name="LoadTemplateButton" 
+                        Content="Загрузить шаблон..."
+                        Background="#FF007ACC"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Padding="10,5"
+                        Margin="5"
+                        FontWeight="SemiBold"
+                        Click="LoadTemplateButton_Click"
+                        HorizontalAlignment="Stretch"/>
+                
+                <Button x:Name="ClearTemplatesButton" 
+                        Content="Очистить все шаблоны"
+                        Background="#FFCC0000"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Padding="10,5"
+                        Margin="5"
+                        FontWeight="SemiBold"
+                        Click="ClearTemplatesButton_Click"
+                        HorizontalAlignment="Stretch"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Лог событий -->
+        <GroupBox Header="Лог событий" 
+                  Grid.Row="3"
+                  Foreground="White"
+                  BorderBrush="#FF3F3F46"
+                  Margin="5">
+            <DockPanel>
+                <Button DockPanel.Dock="Bottom"
+                        x:Name="ClearLogButton"
+                        Content="Очистить лог"
+                        Width="120"
+                        Height="30"
+                        HorizontalAlignment="Right"
+                        FontSize="11"
+                        Background="#FF6C757D"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontWeight="SemiBold"
+                        Margin="0,5,0,0"
+                        Click="ClearLogButton_Click"/>
+                
+                <ScrollViewer x:Name="LogScrollViewer"
+                              VerticalScrollBarVisibility="Visible"
+                              Background="#FF1E1E1E">
+                    <TextBox x:Name="LogTextBox" 
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             Background="#FF1E1E1E"
+                             Foreground="White"
+                             FontFamily="Consolas"
+                             FontSize="12"
+                             BorderThickness="0"
+                             Padding="5"/>
+                </ScrollViewer>
+            </DockPanel>
+        </GroupBox>
+
+        <!-- Кнопки управления -->
+        <StackPanel Grid.Row="4" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Center" 
+                    Margin="0,10,0,0">
+            <Button x:Name="StartButton" 
+                    Content="Старт" 
+                    Width="120"
+                    Height="40"
+                    FontSize="14"
+                    Background="#FF28A745"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"
+                    Margin="5"
+                    Click="StartButton_Click"/>
+            
+            <Button x:Name="StopButton" 
+                    Content="Стоп" 
+                    Width="120"
+                    Height="40"
+                    FontSize="14"
+                    Background="#FFDC3545"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"
+                    Margin="5"
+                    Click="StopButton_Click"
+                    IsEnabled="False"/>
+
+            <Button x:Name="ExitButton" 
+                    Content="Выход" 
+                    Width="120"
+                    Height="40"
+                    FontSize="14"
+                    Background="#FF6C757D"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"
+                    Margin="5"
+                    Click="ExitButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
