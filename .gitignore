@@ -1,4 +1,4 @@
-# Build results
+## Build results
 [Dd]ebug/
 [Dd]ebugPublic/
 [Rr]elease/
@@ -14,88 +14,81 @@ bld/
 [Ll]og/
 [Ll]ogs/
 
-# Visual Studio cache/options
+## Visual Studio cache/options
 .vs/
 .vscode/
-*.user
 *.suo
+*.user
 *.userosscache
 *.sln.docstates
 
-# User-specific files
+## Build results
+*.dll
+*.exe
+*.pdb
+*.cache
+*.resources
+*.baml
+*.g.cs
+*.g.resources
+*.AssemblyInfo.cs
+*.AssemblyInfoInputs.cache
+*.assets.cache
+*.csproj.AssemblyReference.cache
+*.csproj.CoreCompileInputs.cache
+*.csproj.FileListAbsolute.txt
+*.csproj.Up2Date
+*.GeneratedMSBuildEditorConfig.editorconfig
+*.genruntimeconfig.cache
+*_MarkupCompile.cache
+apphost.exe
+*.deps.json
+*.runtimeconfig.json
+
+## NuGet
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.nuget.props
+*.nuget.targets
+*.nuget.dgspec.json
+*.nuget.g.props
+*.nuget.g.targets
+project.assets.json
+project.nuget.cache
+
+## User-specific files
 *.rsuser
 *.suo
 *.user
 *.userosscache
 *.sln.docstates
 
-# Build results
-[Dd]ebug/
-[Rr]elease/
-x64/
-x86/
-[Aa][Rr][Mm]/
-[Aa][Rr][Mm]64/
-bld/
-[Bb]in/
-[Oo]bj/
-
-# Visual Studio profiler
-*.psess
-*.vsp
-*.vspx
-*.sap
-
-# ReSharper
-_ReSharper*/
-*.[Rr]e[Ss]harper
-*.DotSettings.user
-
-# NuGet Packages
-*.nupkg
-**/[Pp]ackages/*
-!**/[Pp]ackages/build/
-
-# .NET Core
-project.lock.json
-project.fragment.lock.json
-artifacts/
-
-# Files built by Visual Studio
-*_i.c
-*_p.c
-*_h.h
-*.ilk
-*.meta
-*.obj
-*.pch
-*.pdb
-*.pgc
-*.pgd
-*.rsp
-*.sbr
-*.tlb
-*.tli
-*.tlh
-*.tmp
-*.tmp_proj
-*_wpftmp.csproj
+## Error logs
+error_log.txt
+constructor_error.txt
 *.log
-*.vspscc
-*.vssscc
-.builds
-*.pidb
-*.svclog
-*.scc
 
-# Rider
+## Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+## JetBrains Rider
 .idea/
 *.sln.iml
 
-# Custom - Templates (загружаемые пользователем)
-Templates/*.png
-Templates/*.jpg
-Templates/*.jpeg
-Templates/*.bmp
-!Templates/example_template.png
+## VS Code
+.vscode/
 
+## macOS
+.DS_Store
+
+## Keep source templates and tessdata
+!Templates/
+!tessdata/
